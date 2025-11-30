@@ -1,0 +1,14 @@
+<li class="menu-item {% if item.is_active %}active{% endif %} {% if item.children %}has-children{% endif %}">
+    <a href="{{ item.url }}"
+       class="{% if item.is_active %}active{% endif %}">
+        {{ item.name }}
+    </a>
+
+    {% if item.children and item.is_expanded %}
+    <ul class="submenu">
+        {% for child in item.children %}
+        {% include "menu/menu_item.html" with item=child %}
+        {% endfor %}
+    </ul>
+    {% endif %}
+</li>
